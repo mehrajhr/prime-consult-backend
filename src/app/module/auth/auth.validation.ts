@@ -23,7 +23,25 @@ const UserLoginZodSchema = z.object({
     ),
 });
 
+const ForgotPasswordZodSchema = z.object({
+  email: z.string().email("Invalid email address"),
+});
+
+const ResetPasswordZodSchema = z.object({
+  otp: z.string().length(6, "OTP must be 6 digits"),
+  email: z.string().email("Invalid email address"),
+  newPassword: z
+    .string()
+    .min(8, "Password must be at least 8 characters long")
+    .regex(
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+      "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+    ),
+});
+
 export const UserValidation = {
   UserRegistrationZodSchema,
   UserLoginZodSchema,
+  ForgotPasswordZodSchema,
+  ResetPasswordZodSchema,
 };

@@ -23,4 +23,8 @@ export default {
   doctor_name: process.env.DOCTOR_NAME,
   doctor_email: process.env.DOCTOR_EMAIL,
   doctor_password: process.env.DOCTOR_PASSWORD,
+  redis_user: process.env.REDIS_USER!,
+  redis_password: process.env.REDIS_PASSWORD!,
+  redis_host: process.env.REDIS_HOST!,
+  redis_port: process.env.REDIS_PORT!,
 };
