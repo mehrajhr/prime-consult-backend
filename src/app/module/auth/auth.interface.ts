@@ -32,5 +32,5 @@ export interface IForgotPasswordPayload {
 export interface IResetPasswordPayload {
   otp: string;
   email: string;
-  newPassword: string;
+  password: string;
 }

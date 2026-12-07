@@ -151,18 +151,18 @@ const forgotPassword = catchAsync(async (req: Request, res: Response) => {
     statusCode: httpStatus.OK,
     success: true,
     message: `Otp sent to your email : ${payload.email}`,
-    data: {},
+    data: null,
   });
 });
 const resetPassword = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
-  const result = await AuthService.resetPassword(payload);
+  await AuthService.resetPassword(payload);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: "Password reset successful",
-    data: {},
+    data: null,
   });
 });
 

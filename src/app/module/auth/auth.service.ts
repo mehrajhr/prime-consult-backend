@@ -33,7 +33,10 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
     throw new Error("User with this email already exists");
   }
 
-  const hashedPassword = await bcrypt.hash(password, 8);
+  const hashedPassword = await bcrypt.hash(
+    password,
+    Number(config.bcrypt_salt_rounds),
+  );
 
   const createdUser = await prisma.user.create({
     data: {
@@ -100,7 +103,11 @@ const loginUser = async (payload: ILoginUserPayload) => {
     throw new Error("User is deleted");
   }
 
-  const isPasswordMatched = bcrypt.compare(password, user.password);
+  if (!user.password) {
+    throw new Error("Invalid credentials");
+  }
+
+  const isPasswordMatched = await bcrypt.compare(password, user.password);
 
   if (!isPasswordMatched) {
     throw new Error("Invalid credentials");
@@ -213,7 +220,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
     throw new Error("Invalid Google ID token");
   }
 
-  if (!googleIdTokenPayload || !googleIdTokenPayload.email) {
+  if (!googleIdTokenPayload?.email) {
     throw new Error("Google ID token payload is missing or invalid");
   }
 
@@ -365,7 +372,54 @@ const forgotPassword = async (payload: IForgotPasswordPayload) => {
   });
 };
 
-const resetPassword = (payload: IResetPasswordPayload) => {};
+const resetPassword = async (payload: IResetPasswordPayload) => {
+  const { email, otp, password } = payload;
+  const isUserExists = await prisma.user.findUnique({
+    where: { email },
+  });
+
+  if (!isUserExists) {
+    throw new Error("User not found");
+  }
+
+  if (isUserExists.status === UserStatus.BLOCKED) {
+    throw new Error("User is blocked");
+  }
+
+  if (isUserExists.isDeleted === true) {
+    throw new Error("User is deleted");
+  }
+
+  if (isUserExists.authProvider !== AuthProvider.CREDENTIALS) {
+    throw new Error("User is not registered with credentials");
+  }
+
+  if (!isUserExists.emailVerified) {
+    throw new Error("User email is not verified");
+  }
+
+  const redisOtp = await redisClient.get(`forgot-password-otp:${email}`);
+
+  if (!redisOtp) {
+    throw new Error("OTP has expired or is invalid");
+  }
+
+  if (redisOtp !== otp) {
+    throw new Error("Invalid OTP");
+  }
+
+  const hashedPassword = await bcrypt.hash(
+    password,
+    Number(config.bcrypt_salt_rounds),
+  );
+
+  await prisma.user.update({
+    where: { email },
+    data: { password: hashedPassword },
+  });
+
+  redisClient.del([`forgot-password-otp:${email}`]);
+};
 
 export const AuthService = {
   registerPatient,
