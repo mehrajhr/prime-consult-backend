@@ -20,6 +20,9 @@ import type {
 } from "./auth.interface";
 import crypto from "crypto";
 import { redisClient } from "../../lib/redis";
+import path from "path";
+import ejs from "ejs";
+import { transporter } from "../../lib/nodemailer";
 
 const registerPatient = async (payload: IRegisterPatientPayload) => {
   const { name, password, patient: patientData } = payload;
@@ -370,6 +373,24 @@ const forgotPassword = async (payload: IForgotPasswordPayload) => {
       value: 600, // 10 minutes in seconds
     },
   });
+
+  const templatePath = path.join(
+    process.cwd(),
+    "src/app/templates/forgot-password.ejs",
+  );
+  const html = await ejs.renderFile(templatePath, {
+    appName: "PrimeConsult",
+    otp,
+    userName: isUserExists.name,
+    expiresIn: "10 minutes",
+  });
+
+  await transporter.sendMail({
+    from: config.email_sender,
+    to: email,
+    subject: "Password Reset OTP",
+    html,
+  });
 };
 
 const resetPassword = async (payload: IResetPasswordPayload) => {
@@ -418,7 +439,27 @@ const resetPassword = async (payload: IResetPasswordPayload) => {
     data: { password: hashedPassword },
   });
 
-  redisClient.del([`forgot-password-otp:${email}`]);
+  await redisClient.del([`forgot-password-otp:${email}`]);
+
+  const templatePath = path.join(
+    process.cwd(),
+    "src/app/templates/reset-password-success.ejs",
+  );
+  const html = await ejs.renderFile(templatePath, {
+    appName: "PrimeConsult",
+    userName: isUserExists.name,
+    changedAt: new Date().toLocaleString("en-US", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }),
+  });
+
+  await transporter.sendMail({
+    from: config.email_sender,
+    to: isUserExists.email,
+    subject: "Password Reset Successful",
+    html,
+  });
 };
 
 export const AuthService = {
