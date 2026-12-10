@@ -34,3 +34,8 @@ export interface IResetPasswordPayload {
   email: string;
   password: string;
 }
+
+export interface IVerifyEmailPayload {
+  otp: string;
+  email: string;
+}

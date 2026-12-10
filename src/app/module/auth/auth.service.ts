@@ -17,6 +17,7 @@ import type {
   IRegisterPatientPayload,
   IRequestUser,
   IResetPasswordPayload,
+  IVerifyEmailPayload,
 } from "./auth.interface";
 import crypto from "crypto";
 import { redisClient } from "../../lib/redis";
@@ -138,6 +139,111 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
   };
   */
 };
+
+const verifyEmail = async (payload: IVerifyEmailPayload) => {
+  const { email, otp } = payload;
+  const isUserExists = await prisma.user.findUnique({
+    where: { email },
+  });
+
+  if (isUserExists) {
+    throw new Error("User with this email already exists");
+  }
+
+  const redisOtp = await redisClient.get(`email-verification-otp:${email}`);
+
+  if (!redisOtp) {
+    throw new Error("OTP has expired or is invalid");
+  }
+
+  if (redisOtp !== otp) {
+    throw new Error("Invalid OTP");
+  }
+
+  const registrationPayloadString = await redisClient.get(
+    `registration-payload:${email}`,
+  );
+
+  if (!registrationPayloadString) {
+    throw new Error("Registration payload not found");
+  }
+
+  const registrationPayload: IRegisterPatientPayload = JSON.parse(
+    registrationPayloadString,
+  );
+
+  const createdUser = await prisma.user.create({
+    data: {
+      name: registrationPayload.name,
+      email: registrationPayload.email,
+      password: registrationPayload.password,
+      role: Role.PATIENT,
+      status: UserStatus.ACTIVE,
+      emailVerified: true,
+      authProvider: AuthProvider.CREDENTIALS,
+      patient: {
+        create: {
+          ...registrationPayload.patient,
+          name: registrationPayload.name,
+          email: registrationPayload.email,
+        },
+      },
+    },
+    omit: { password: true },
+    include: { patient: true },
+  });
+
+  await redisClient.del([
+    `email-verification-otp:${email}`,
+    `registration-payload:${email}`,
+  ]);
+
+  const { patient, ...user } = createdUser;
+  const jwtPayload = {
+    userId: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
+
+  const accessToken = jwtUtils.createToken(
+    jwtPayload,
+    config.jwt_access_secret,
+    config.jwt_access_expires_in as SignOptions,
+  );
+
+  const refreshToken = jwtUtils.createToken(
+    jwtPayload,
+    config.jwt_refresh_secret,
+    config.jwt_refresh_expires_in as SignOptions,
+  );
+
+  // welcome email for first time registration
+  const templatePath = path.join(
+    process.cwd(),
+    "src/app/templates/welcome-email.ejs",
+  );
+
+  const html = await ejs.renderFile(templatePath, {
+    appName: "PrimeConsult",
+    userName: user.name,
+  });
+
+  await transporter.sendMail({
+    from: config.email_sender,
+    to: user.email,
+    subject: "Welcome to PrimeConsult",
+    html,
+  });
+
+  return {
+    message: "Email verified and registration completed successfully.",
+    user,
+    patient,
+    accessToken,
+    refreshToken,
+  };
+}
 
 const loginUser = async (payload: ILoginUserPayload) => {
   const { password } = payload;
@@ -523,4 +629,5 @@ export const AuthService = {
   googleLogin,
   forgotPassword,
   resetPassword,
+  verifyEmail,
 };
