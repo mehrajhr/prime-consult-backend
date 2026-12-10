@@ -41,6 +41,58 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
     Number(config.bcrypt_salt_rounds),
   );
 
+  const otp = crypto.randomInt(100000, 1000000).toString(); // Generate a 6-digit OTP
+
+  // Store the OTP in the database or cache with an expiration time
+  await redisClient.set(`email-verification-otp:${email}`, otp, {
+    expiration: {
+      type: "EX",
+      value: 600, // 10 minutes in seconds
+    },
+  });
+
+  const registrationPayload = {
+    name,
+    email,
+    password: hashedPassword,
+    patient: patientData,
+  };
+
+  await redisClient.set(
+    `registration-payload:${email}`,
+    JSON.stringify(registrationPayload),
+    {
+      expiration: {
+        type: "EX",
+        value: 600, // 10 minutes in seconds
+      },
+    },
+  );
+
+  const templatePath = path.join(
+    process.cwd(),
+    "src/app/templates/email-verification.ejs",
+  );
+
+  const html = await ejs.renderFile(templatePath, {
+    appName: "PrimeConsult",
+    otp,
+    userName: name,
+    expiresIn: "10 minutes",
+  });
+
+  await transporter.sendMail({
+    from: config.email_sender,
+    to: email,
+    subject: "Email Verification OTP",
+    html,
+  });
+
+  return {
+    message: "Registration successful. Please verify your email.",
+  };
+
+  /*
   const createdUser = await prisma.user.create({
     data: {
       name,
@@ -84,6 +136,7 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
     accessToken,
     refreshToken,
   };
+  */
 };
 
 const loginUser = async (payload: ILoginUserPayload) => {
