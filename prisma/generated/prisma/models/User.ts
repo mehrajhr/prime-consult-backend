@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   password: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
+  profilePictureUrl: string | null
   gender: $Enums.Gender | null
   emailVerified: boolean | null
   role: $Enums.Role | null
@@ -49,6 +50,7 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
+  profilePictureUrl: string | null
   gender: $Enums.Gender | null
   emailVerified: boolean | null
   role: $Enums.Role | null
@@ -67,6 +69,7 @@ export type UserCountAggregateOutputType = {
   password: number
   googleId: number
   authProvider: number
+  profilePictureUrl: number
   gender: number
   emailVerified: number
   role: number
@@ -87,6 +90,7 @@ export type UserMinAggregateInputType = {
   password?: true
   googleId?: true
   authProvider?: true
+  profilePictureUrl?: true
   gender?: true
   emailVerified?: true
   role?: true
@@ -105,6 +109,7 @@ export type UserMaxAggregateInputType = {
   password?: true
   googleId?: true
   authProvider?: true
+  profilePictureUrl?: true
   gender?: true
   emailVerified?: true
   role?: true
@@ -123,6 +128,7 @@ export type UserCountAggregateInputType = {
   password?: true
   googleId?: true
   authProvider?: true
+  profilePictureUrl?: true
   gender?: true
   emailVerified?: true
   role?: true
@@ -214,6 +220,7 @@ export type UserGroupByOutputType = {
   password: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider
+  profilePictureUrl: string | null
   gender: $Enums.Gender | null
   emailVerified: boolean
   role: $Enums.Role
@@ -253,6 +260,7 @@ export type UserWhereInput = {
   password?: Prisma.StringNullableFilter<"User"> | string | null
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.StringNullableFilter<"User"> | string | null
   gender?: Prisma.EnumGenderNullableFilter<"User"> | $Enums.Gender | null
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
@@ -272,6 +280,7 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
+  profilePictureUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -294,6 +303,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.StringNullableFilter<"User"> | string | null
   gender?: Prisma.EnumGenderNullableFilter<"User"> | $Enums.Gender | null
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
@@ -313,6 +323,7 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
+  profilePictureUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -337,6 +348,7 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderWithAggregatesFilter<"User"> | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   gender?: Prisma.EnumGenderNullableWithAggregatesFilter<"User"> | $Enums.Gender | null
   emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
@@ -355,6 +367,7 @@ export type UserCreateInput = {
   password?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
+  profilePictureUrl?: string | null
   gender?: $Enums.Gender | null
   emailVerified?: boolean
   role?: $Enums.Role
@@ -374,6 +387,7 @@ export type UserUncheckedCreateInput = {
   password?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
+  profilePictureUrl?: string | null
   gender?: $Enums.Gender | null
   emailVerified?: boolean
   role?: $Enums.Role
@@ -393,6 +407,7 @@ export type UserUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -412,6 +427,7 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -431,6 +447,7 @@ export type UserCreateManyInput = {
   password?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
+  profilePictureUrl?: string | null
   gender?: $Enums.Gender | null
   emailVerified?: boolean
   role?: $Enums.Role
@@ -449,6 +466,7 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -467,6 +485,7 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -490,6 +509,7 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
+  profilePictureUrl?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -508,6 +528,7 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
+  profilePictureUrl?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -526,6 +547,7 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
+  profilePictureUrl?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -574,6 +596,7 @@ export type UserCreateWithoutPatientInput = {
   password?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
+  profilePictureUrl?: string | null
   gender?: $Enums.Gender | null
   emailVerified?: boolean
   role?: $Enums.Role
@@ -592,6 +615,7 @@ export type UserUncheckedCreateWithoutPatientInput = {
   password?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
+  profilePictureUrl?: string | null
   gender?: $Enums.Gender | null
   emailVerified?: boolean
   role?: $Enums.Role
@@ -626,6 +650,7 @@ export type UserUpdateWithoutPatientInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -644,6 +669,7 @@ export type UserUncheckedUpdateWithoutPatientInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  profilePictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -664,6 +690,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   googleId?: boolean
   authProvider?: boolean
+  profilePictureUrl?: boolean
   gender?: boolean
   emailVerified?: boolean
   role?: boolean
@@ -683,6 +710,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   googleId?: boolean
   authProvider?: boolean
+  profilePictureUrl?: boolean
   gender?: boolean
   emailVerified?: boolean
   role?: boolean
@@ -701,6 +729,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   googleId?: boolean
   authProvider?: boolean
+  profilePictureUrl?: boolean
   gender?: boolean
   emailVerified?: boolean
   role?: boolean
@@ -719,6 +748,7 @@ export type UserSelectScalar = {
   password?: boolean
   googleId?: boolean
   authProvider?: boolean
+  profilePictureUrl?: boolean
   gender?: boolean
   emailVerified?: boolean
   role?: boolean
@@ -730,7 +760,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "googleId" | "authProvider" | "gender" | "emailVerified" | "role" | "status" | "needPasswordChange" | "isDeleted" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "googleId" | "authProvider" | "profilePictureUrl" | "gender" | "emailVerified" | "role" | "status" | "needPasswordChange" | "isDeleted" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.User$patientArgs<ExtArgs>
 }
@@ -749,6 +779,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string | null
     googleId: string | null
     authProvider: $Enums.AuthProvider
+    profilePictureUrl: string | null
     gender: $Enums.Gender | null
     emailVerified: boolean
     role: $Enums.Role
@@ -1188,6 +1219,7 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly googleId: Prisma.FieldRef<"User", 'String'>
   readonly authProvider: Prisma.FieldRef<"User", 'AuthProvider'>
+  readonly profilePictureUrl: Prisma.FieldRef<"User", 'String'>
   readonly gender: Prisma.FieldRef<"User", 'Gender'>
   readonly emailVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
