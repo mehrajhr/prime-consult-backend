@@ -629,6 +629,8 @@ export const UserScalarFieldEnum = {
   googleId: 'googleId',
   authProvider: 'authProvider',
   profilePictureUrl: 'profilePictureUrl',
+  profilePicturePublicId: 'profilePicturePublicId',
+  phoneNumber: 'phoneNumber',
   gender: 'gender',
   emailVerified: 'emailVerified',
   role: 'role',

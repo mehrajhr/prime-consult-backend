@@ -6,6 +6,8 @@ model User {
   googleId          String?    @unique
   authProvider      AuthProvider @default(CREDENTIALS)
   profilePictureUrl   String?
+  profilePicturePublicId String?
+  phoneNumber        String?
   gender             Gender?
   emailVerified      Boolean    @default(false)
   role               Role       @default(PATIENT)
